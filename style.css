@@ -274,19 +274,23 @@ html, body {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: max(24px, env(safe-area-inset-bottom));
-  transform: translate(-50%, 140%);
+  top: max(16px, env(safe-area-inset-top));
+  transform: translate(-50%, -20px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
   background: #2a1830;
   border: 1px solid var(--bad);
   color: #fff;
   font-weight: 800;
   padding: 14px 20px;
   border-radius: 999px;
-  white-space: nowrap;
-  transition: transform .35s cubic-bezier(.2, 1.4, .4, 1);
+  text-align: center;
+  transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), opacity .25s, visibility .25s;
   z-index: 20;
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
 /* Статистика */
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

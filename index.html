@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1026">
+  <title>Кристина, у тебя 1 новое сообщение</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍏</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- Интро: чат -->
+    <section class="screen" id="screen-intro">
+      <div class="chat">
+        <header class="chat__head">
+          <div class="chat__avatar">И</div>
+          <div>
+            <div class="chat__name">Илья</div>
+            <div class="chat__status" id="chat-status">был(а) недавно</div>
+          </div>
+        </header>
+        <div class="chat__body" id="chat-body"></div>
+      </div>
+      <button class="btn btn--gold hidden" id="intro-start"></button>
+    </section>
+
+    <!-- Заставка уровня -->
+    <section class="screen" id="screen-level">
+      <div class="level-card">
+        <div class="level-card__num" id="level-num"></div>
+        <div class="level-card__emoji" id="level-emoji"></div>
+        <h1 class="level-card__title" id="level-title"></h1>
+        <button class="btn btn--gold" id="level-start">Поехали</button>
+      </div>
+    </section>
+
+    <!-- Вопрос -->
+    <section class="screen" id="screen-question">
+      <div class="progress"><div class="progress__bar" id="progress-bar"></div></div>
+      <div class="q-meta" id="q-meta"></div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="options" id="options"></div>
+      <div class="quote hidden" id="quote">
+        <div class="quote__head"><span id="quote-who"></span><span id="quote-date"></span></div>
+        <div class="quote__text" id="quote-text"></div>
+        <figure class="quote__photo hidden" id="quote-photo">
+          <img id="quote-img" alt="">
+          <figcaption id="quote-caption"></figcaption>
+        </figure>
+        <button class="btn btn--gold" id="q-next">Дальше →</button>
+      </div>
+      <div class="toast" id="toast"></div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="screen" id="screen-stats">
+      <h1 class="title">Немного цифр про нас</h1>
+      <div class="stats" id="stats"></div>
+      <button class="btn btn--gold" id="stats-next">Это ещё не всё →</button>
+    </section>
+
+    <!-- Яблоко -->
+    <section class="screen" id="screen-apple">
+      <p class="lead" id="apple-lead"></p>
+      <blockquote class="big-quote" id="apple-quote"></blockquote>
+      <button class="apple" id="apple" aria-label="Нажми на яблоко">
+        <svg viewBox="0 0 200 220" width="200" height="220">
+          <defs>
+            <radialGradient id="g-red" cx="35%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#ff7a7a"/><stop offset=".6" stop-color="#e01e37"/><stop offset="1" stop-color="#8f0a1d"/>
+            </radialGradient>
+            <radialGradient id="g-gold" cx="35%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#a0700a"/>
+            </radialGradient>
+          </defs>
+          <path d="M104 52 C 100 30, 108 18, 122 10" stroke="#5b3a1a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M108 40 C 128 20, 160 22, 168 30 C 150 50, 124 52, 108 40 Z" fill="#3fae4a"/>
+          <path class="apple__body apple__body--red" d="M100 62 C 70 40, 18 50, 18 112 C 18 170, 60 212, 84 208 C 94 206, 96 200, 100 200 C 104 200, 106 206, 116 208 C 140 212, 182 170, 182 112 C 182 50, 130 40, 100 62 Z" fill="url(#g-red)"/>
+          <path class="apple__body apple__body--gold" d="M100 62 C 70 40, 18 50, 18 112 C 18 170, 60 212, 84 208 C 94 206, 96 200, 100 200 C 104 200, 106 206, 116 208 C 140 212, 182 170, 182 112 C 182 50, 130 40, 100 62 Z" fill="url(#g-gold)"/>
+          <ellipse cx="62" cy="96" rx="14" ry="24" fill="#fff" opacity=".35" transform="rotate(20 62 96)"/>
+        </svg>
+        <span class="apple__hint" id="apple-hint">нажми на яблоко</span>
+      </button>
+      <p class="lead hidden" id="apple-after"></p>
+      <button class="btn btn--gold hidden" id="apple-next">Открыть подарок 🎁</button>
+    </section>
+
+    <!-- Секретный вопрос -->
+    <section class="screen" id="screen-secret">
+      <h1 class="title" id="secret-title"></h1>
+      <p class="lead" id="secret-question"></p>
+      <form class="secret" id="secret-form" autocomplete="off">
+        <input class="secret__input" id="secret-input" type="text" autocapitalize="none" spellcheck="false">
+        <button class="btn btn--gold" id="secret-btn" type="submit">Открыть</button>
+      </form>
+      <p class="secret__msg" id="secret-msg"></p>
+      <p class="secret__hint hidden" id="secret-hint"></p>
+    </section>
+
+    <!-- Финал -->
+    <section class="screen" id="screen-final">
+      <h1 class="title title--final" id="final-title"></h1>
+      <div class="ga-card" id="ga-card">
+        <div class="ga-card__brand">ЗОЛОТОЕ<br>ЯБЛОКО</div>
+        <div class="ga-card__head">ваша карта<br>здесь</div>
+        <div class="ga-card__sub">отсканируйте QR-код</div>
+        <div class="ga-card__qr" id="ga-qr"></div>
+        <a class="ga-card__btn" id="ga-link" target="_blank" rel="noopener">открыть карту</a>
+        <div class="ga-card__label">номинал</div>
+        <div class="ga-card__amount" id="ga-amount"></div>
+        <div class="ga-card__foot">
+          <div>
+            <div class="ga-card__label">номер вашей карты</div>
+            <div class="ga-card__value" id="ga-number"></div>
+          </div>
+          <div class="ga-card__sep"></div>
+          <div>
+            <div class="ga-card__label">cvc-код</div>
+            <div class="ga-card__value" id="ga-cvc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="final-text">
+        <p class="lead" id="final-quote-lead"></p>
+        <blockquote class="tg-quote">
+          <div class="tg-quote__who" id="final-quote-who"></div>
+          <div id="final-quote-text"></div>
+        </blockquote>
+        <p class="punch" id="final-punch"></p>
+      </div>
+      <button class="btn btn--ghost" id="final-again">Ещё конфетти 🎉</button>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="vault.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
